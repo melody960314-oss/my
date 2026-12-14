@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>語法點簡報製作提示詞生成器</title>
+  <style>
+    body { font-family: "Segoe UI", "Noto Sans TC", sans-serif; background: #f6f8fb; margin: 0; padding: 24px; color: #1f2937; }
+    .box { max-width: 780px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 14px; border: 1px solid #e5e7eb; }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    label { display: block; font-weight: 600; margin-top: 14px; margin-bottom: 6px; }
+    input, textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; }
+    button { margin-top: 16px; padding: 10px 18px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    button.copy { background: #059669; margin-left: 8px; }
+    pre { background: #111827; color: #f9fafb; padding: 16px; border-radius: 10px; white-space: pre-wrap; margin-top: 16px; }
+    .back { display: inline-block; margin-bottom: 12px; color: #2563eb; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <a class="back" href="index.html">← 返回整合首頁</a>
+    <h1>語法點簡報製作提示詞生成器</h1>
+
+    <label>語法點名稱／句型結構</label>
+    <input id="grammar" type="text" placeholder="例如：現在完成式 (have/has + p.p.) 或 關係子句省略" />
+
+    <label>學生常見錯誤或易混淆點</label>
+    <textarea id="mistakes" rows="2" placeholder="例如：混淆 since 與 for 的用法、忘記過去分詞變化"></textarea>
+
+    <label>生活情境與例句方向</label>
+    <input id="context" type="text" value="以日常生活對話為主，由淺入深帶出規則與練習" />
+
+    <button onclick="gen()">產生提示詞</button>
+    <button class="copy" onclick="copyOut()">複製提示詞</button>
+
+    <pre id="output">請填寫上方欄位後點擊「產生提示詞」。</pre>
+  </div>
+
+  <script>
+    function gen() {
+      const g = document.getElementById('grammar').value.trim() || '（尚未輸入語法點）';
+      const m = document.getElementById('mistakes').value.trim() || '依常見學習盲點補充';
+      const c = document.getElementById('context').value.trim();
+      const prompt = `請幫我設計一份針對「${g}」的教學簡報內容規劃。
+
+【教學設定】：
+- 核心語法點：${g}
+- 常見錯誤／易混淆點：${m}
+- 情境與例句方向：${c}
+
+【請依序輸出以下簡報架構】：
+1. 情境導入頁：設計一個貼近生活的短對話或情境提問，讓學生先觀察句型。
+2. 結構拆解頁：用清楚的公式或視覺化圖解呈現句型結構與核心功能。
+3. 常見錯誤診斷頁：列出「NG 寫法 vs. 建議寫法」並說明原因。
+4. 課堂練習頁：提供 4 題填空或改錯練習，並附上詳解。`;
+      document.getElementById('output').textContent = prompt;
+    }
+    function copyOut() {
+      navigator.clipboard.writeText(document.getElementById('output').textContent);
+      alert('已複製提示詞！');
+    }
+  </script>
+</body>
+</html>
