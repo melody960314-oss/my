@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生詞示意表徵圖／影片生成器</title>
+  <style>
+    body { font-family: "Segoe UI", "Noto Sans TC", sans-serif; background: #f6f8fb; margin: 0; padding: 24px; color: #1f2937; }
+    .box { max-width: 820px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 14px; border: 1px solid #e5e7eb; }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    input, select { padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; flex: 1; min-width: 180px; }
+    button { padding: 10px 16px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    button.anim { background: #7c3aed; }
+    canvas { display: block; width: 100%; max-width: 760px; height: 260px; margin: 18px auto 8px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe; }
+    pre { background: #111827; color: #f9fafb; padding: 14px; border-radius: 10px; white-space: pre-wrap; }
+    .back { display: inline-block; margin-bottom: 12px; color: #2563eb; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <a class="back" href="index.html">← 返回整合首頁</a>
+    <h1>生詞示意表徵圖／影片生成器</h1>
+
+    <div class="row">
+      <input id="word" type="text" placeholder="輸入生詞，例如：accelerate / migrate / bloom" />
+      <select id="mode">
+        <option value="image">示意表徵圖（圖片 Prompt）</option>
+        <option value="video">動態示意影片（短片分鏡 Prompt）</option>
+      </select>
+      <button onclick="renderVisual()">生成示意圖與提示詞</button>
+      <button class="anim" onclick="toggleMotion()">切換動態效果</button>
+    </div>
+
+    <canvas id="stage" width="760" height="260"></canvas>
+    <pre id="promptBox">輸入生詞並按下「生成示意圖與提示詞」，即可看到視覺化表徵與 AI 生圖／生影提示詞。</pre>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    let moving = false;
+    let t = 0;
+
+    function drawFrame() {
+      const word = document.getElementById('word').value.trim() || 'Vocabulary';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 背景網格
+      ctx.strokeStyle = '#dbeafe';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+
+      // 動態或靜態表徵圓點
+      const speed = moving ? 8 : 0;
+      const cx = 160 + ((t * speed) % 440);
+      const cy = 140 + (moving ? Math.sin(t * 0.15) * 24 : 0);
+
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#1e3a8a';
+      ctx.font = 'bold 24px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText('詞彙表徵：' + word, 40, 52);
+
+      ctx.fillStyle = '#4b5563';
+      ctx.font = '15px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText(moving ? '狀態：動態演示中（適合影片／動作類詞彙）' : '狀態：靜態表徵圖（適合概念／名詞類詞彙）', 40, 232);
+
+      if (moving) {
+        t += 1;
+        requestAnimationFrame(drawFrame);
+      }
+    }
+
+    function renderVisual() {
+      const word = document.getElementById('word').value.trim() || 'target vocabulary';
+      const mode = document.getElementById('mode').value;
+      drawFrame();
+
+      if (mode === 'image') {
+        document.getElementById('promptBox').textContent =
+`【生圖 AI 提示詞（英文）】
+Educational flat vector illustration representing the word "${word}", clean minimalist style, clear visual metaphor, soft pastel colors, high contrast, no clutter, white/light background, suitable for classroom flashcard.`;
+      } else {
+        document.getElementById('promptBox').textContent =
+`【生影片 AI 提示詞（英文）】
+5-second smooth educational animation illustrating the meaning of "${word}", clear subject movement, simple visual storytelling, bright classroom-friendly lighting, steady camera, clean composition.`;
+      }
+    }
+
+    function toggleMotion() {
+      moving = !moving;
+      if (moving) requestAnimationFrame(drawFrame);
+      else drawFrame();
+    }
+
+    drawFrame();
+  </script>
+</body>
+</html>
