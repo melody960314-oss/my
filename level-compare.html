@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教材比對資料庫／等級比對連結</title>
+  <style>
+    body { font-family: "Segoe UI", "Noto Sans TC", sans-serif; background: #f6f8fb; margin: 0; padding: 24px; color: #1f2937; }
+    .box { max-width: 860px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 14px; border: 1px solid #e5e7eb; }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; }
+    th { background: #eff6ff; color: #1e3a8a; }
+    .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .links a { background: #2563eb; color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; }
+    .back { display: inline-block; margin-bottom: 12px; color: #2563eb; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <a class="back" href="index.html">← 返回整合首頁</a>
+    <h1>教材比對資料庫／等級比對連結</h1>
+    <p>可輸入關鍵字篩選示範對照資料，並直接前往外部等級／教材查詢平台：</p>
+
+    <div class="links">
+      <a href="https://www.naer.edu.tw/" target="_blank" rel="noopener">國家教育研究院（NAER）</a>
+      <a href="https://www.cefrjapan.net/" target="_blank" rel="noopener">CEFR 程度參考</a>
+      <a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener">Cambridge Dictionary</a>
+    </div>
+
+    <input id="q" type="text" placeholder="搜尋詞彙、階段或教材版本（例如：A2、國中、habitat）..." oninput="filterRows()" />
+
+    <table>
+      <thead>
+        <tr>
+          <th>詞彙／主題</th>
+          <th>參考階段／等級</th>
+          <th>教材比對備註</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        <tr><td>habitat</td><td>國中～高中 / A2–B1</td><td>常見於自然與英語跨領域單元，可比對基礎與進階例句</td></tr>
+        <tr><td>conserve</td><td>高中 / B1–B2</td><td>環境議題高頻詞，建議與 save / protect 進行語意辨析</td></tr>
+        <tr><td>abundant</td><td>高中～進階 / B2</td><td>描述數量充足，適合替換基礎的 many / plenty of</td></tr>
+        <tr><td>ecosystem</td><td>國中～高中 / B1</td><td>生態與永續主題核心詞彙，可搭配圖表說明</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function filterRows() {
+      const kw = document.getElementById('q').value.trim().toLowerCase();
+      document.querySelectorAll('#tbody tr').forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(kw) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
