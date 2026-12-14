@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧備課系統整合平台</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --border: #e5e7eb;
+      --badge-base: #dbeafe;
+      --badge-base-text: #1d4ed8;
+      --badge-ext: #fef3c7;
+      --badge-ext-text: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 44px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 10px; font-size: 2rem; }
+    header p { margin: 0 auto; max-width: 680px; opacity: 0.92; }
+    main {
+      max-width: 1120px;
+      margin: 32px auto;
+      padding: 0 20px 60px;
+    }
+    .section-title {
+      font-size: 1.25rem;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(37,99,235,0.08);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .badge.base { background: var(--badge-base); color: var(--badge-base-text); }
+    .badge.ext { background: var(--badge-ext); color: var(--badge-ext-text); }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn.secondary {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>教學與備課系統整合平台</h1>
+    <p>整合生詞簡報提示詞、語法簡報提示詞、生詞視覺示意、教材等級比對與資訊差工作單等教學工具，提升備課效率。</p>
+  </header>
+
+  <main>
+    <h2 class="section-title">基礎必備工具（5 項）</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="badge base">必備 01</span>
+          <h3>生詞簡報製作提示詞生成器</h3>
+          <p>輸入目標生詞、學習階段與教學重點，一鍵產生 AI 簡報製作提示詞。</p>
+        </div>
+        <a class="btn" href="vocab-prompt.html">開啟工具</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge base">必備 02</span>
+          <h3>語法點簡報製作提示詞生成器</h3>
+          <p>設定語法結構、常見錯誤與情境例句，快速生成語法教學簡報提示詞。</p>
+        </div>
+        <a class="btn" href="grammar-prompt.html">開啟工具</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge base">必備 03</span>
+          <h3>生詞示意表徵圖／影片生成器</h3>
+          <p>內建互動視覺示意畫布與生圖／生影片 AI 提示詞產生器，輔助詞彙理解。</p>
+        </div>
+        <a class="btn" href="visual-aid.html">開啟工具</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge base">必備 04</span>
+          <h3>教材比對資料庫／等級比對連結</h3>
+          <p>提供快速詞彙／等級對照查詢與國教院、分級與教材比對資源入口。</p>
+        </div>
+        <a class="btn" href="level-compare.html">開啟工具</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge base">必備 05</span>
+          <h3>Information Gap 工作單生成器</h3>
+          <p>輸入雙邊資訊差內容，自動排版 Student A / Student B 工作單並支援列印。</p>
+        </div>
+        <a class="btn" href="info-gap.html">開啟工具</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">延伸備課工具（3 項以上）</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="badge ext">延伸 06</span>
+          <h3>課堂測驗出題小幫手</h3>
+          <p>可替換為你的延伸工具連結（GitHub 頁面或 Streamlit Cloud 網址）。</p>
+        </div>
+        <a class="btn secondary" href="#ext-1" onclick="alert('請將此連結替換為你的延伸工具網址'); return false;">待串接工具</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge ext">延伸 07</span>
+          <h3>聽力／口說引導題庫</h3>
+          <p>可替換為你的延伸工具連結（GitHub 頁面或 Streamlit Cloud 網址）。</p>
+        </div>
+        <a class="btn secondary" href="#ext-2" onclick="alert('請將此連結替換為你的延伸工具網址'); return false;">待串接工具</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge ext">延伸 08</span>
+          <h3>閱讀理解鷹架生成器</h3>
+          <p>可替換為你的延伸工具連結（GitHub 頁面或 Streamlit Cloud 網址）。</p>
+        </div>
+        <a class="btn secondary" href="#ext-3" onclick="alert('請將此連結替換為你的延伸工具網址'); return false;">待串接工具</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>教學備課系統整合首頁 · GitHub Pages</footer>
+</body>
+</html>
