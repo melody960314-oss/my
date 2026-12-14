@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生詞簡報製作提示詞生成器</title>
+  <style>
+    body { font-family: "Segoe UI", "Noto Sans TC", sans-serif; background: #f6f8fb; margin: 0; padding: 24px; color: #1f2937; }
+    .box { max-width: 780px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 14px; border: 1px solid #e5e7eb; }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    label { display: block; font-weight: 600; margin-top: 14px; margin-bottom: 6px; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; }
+    button { margin-top: 16px; padding: 10px 18px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    button.copy { background: #059669; margin-left: 8px; }
+    pre { background: #111827; color: #f9fafb; padding: 16px; border-radius: 10px; white-space: pre-wrap; margin-top: 16px; }
+    .back { display: inline-block; margin-bottom: 12px; color: #2563eb; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <a class="back" href="index.html">← 返回整合首頁</a>
+    <h1>生詞簡報製作提示詞生成器</h1>
+
+    <label>目標生詞清單（可用逗號或換行分隔）</label>
+    <textarea id="words" rows="3" placeholder="例如：abundant, conserve, habitat, ecosystem"></textarea>
+
+    <label>學習階段 / 程度</label>
+    <select id="level">
+      <option value="國小中高年級">國小中高年級</option>
+      <option value="國中階段">國中階段</option>
+      <option value="高中階段">高中階段</option>
+      <option value="大學／成人進修">大學／成人進修</option>
+    </select>
+
+    <label>簡報頁數與教學重點</label>
+    <input id="focus" type="text" value="每詞 1 頁，包含詞性、清晰定義、生活例句與課堂互動小題" />
+
+    <button onclick="gen()">產生提示詞</button>
+    <button class="copy" onclick="copyOut()">複製提示詞</button>
+
+    <pre id="output">請填寫上方欄位後點擊「產生提示詞」。</pre>
+  </div>
+
+  <script>
+    function gen() {
+      const words = document.getElementById('words').value.trim() || '（尚未輸入生詞）';
+      const level = document.getElementById('level').value;
+      const focus = document.getElementById('focus').value.trim();
+      const prompt = `你是一位經驗豐富的語言與學科教學設計專家。請為「${level}」學生設計一份「生詞教學簡報大綱與逐字稿」。
+
+【目標生詞】：
+${words}
+
+【簡報設計要求】：
+1. 教學目標符合「${level}」的認知與語言程度，用語淺顯易懂。
+2. ${focus}。
+3. 每一張投影片請清楚標示：投影片標題、核心內容重點、建議搭配的圖像或示意畫面描述、以及簡短的師生互動提問。
+4. 最後一頁請安排 3～5 題快速複習小測驗（含解答）。`;
+      document.getElementById('output').textContent = prompt;
+    }
+    function copyOut() {
+      navigator.clipboard.writeText(document.getElementById('output').textContent);
+      alert('已複製提示詞！');
+    }
+  </script>
+</body>
+</html>
